@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Route Lab · A shorter way around</title>
+<style>
+:root{--ink:#192d2a;--muted:#687973;--green:#087f62;--lime:#dcf994;--line:#dce3dc;--paper:#f5f6f0}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,svg:focus-visible{outline:3px solid #2074d0;outline-offset:4px}header{padding:24px 5%;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.brand{font-weight:800;letter-spacing:-1px;font-size:23px}.brand span{display:inline-grid;place-items:center;width:32px;height:32px;background:var(--ink);color:var(--lime);border-radius:10px;margin-right:9px;letter-spacing:0}.tag{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}main{max-width:1390px;margin:auto;padding:42px 5% 24px}.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--green);font-weight:750}h1{font-size:clamp(32px,4.5vw,54px);letter-spacing:-2px;line-height:1.08;margin:12px 0}p{color:var(--muted);font-size:14px;line-height:1.65}.intro{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:30px}.intro p{max-width:450px;margin:0}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 295px;gap:20px}.map-card{border:1px solid var(--line);background:#fff;border-radius:18px;overflow:hidden}.map-head{padding:17px 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:10px}.map-title{font-size:13px;font-weight:700}.live{font-size:10px;font-weight:700;letter-spacing:1px;color:var(--green)}.live:before{content:'●';margin-right:7px}.map-wrap{background:#eef1e8;position:relative}svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;min-height:250px}#map{cursor:crosshair}.point{cursor:grab}.point:active{cursor:grabbing}.map-footer{display:flex;gap:18px;align-items:center;justify-content:space-between;padding:15px 22px;font-size:11px;color:var(--muted)}.legend{display:flex;gap:15px}.legend span:before{content:'';display:inline-block;width:17px;border-top:3px solid var(--green);vertical-align:middle;margin-right:6px}.legend .baseline:before{border-color:#8d9792;border-top-style:dashed}.controls{display:flex;gap:8px}button{border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);padding:9px 12px;font-size:12px;font-weight:600}button:hover{background:#eef3e9}button:disabled{opacity:.4;cursor:not-allowed}.panel{background:var(--ink);color:white;border-radius:18px;padding:25px;display:flex;flex-direction:column}.panel .eyebrow{color:var(--lime)}.big{font-size:64px;letter-spacing:-4px;font-weight:650;line-height:1.2;margin-top:20px}.big span{font-size:27px;letter-spacing:-1px}.panel p{color:#b2c5bd;font-size:12px;margin:0 0 22px}.metrics{border-top:1px solid #3b4d48;border-bottom:1px solid #3b4d48;padding:18px 0;display:grid;gap:14px}.metric{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#b2c5bd}.metric strong{font-weight:600;color:white}.route-title{font-size:10px;color:#b2c5bd;letter-spacing:1px;text-transform:uppercase;margin:22px 0 10px}#itinerary{display:flex;gap:5px;flex-wrap:wrap}.pill{display:grid;place-items:center;min-width:25px;height:25px;padding:0 5px;border:1px solid #53665f;border-radius:6px;font-size:11px}.pill.depot{background:var(--lime);color:var(--ink);border-color:var(--lime)}.badge{margin-top:auto;padding-top:23px;font-size:11px;color:var(--lime)}.bottom{display:grid;grid-template-columns:1fr 1fr 1fr;gap:25px;margin-top:25px}.note{border-top:1px solid var(--line);padding-top:17px}.note b{font-size:12px}.note p{font-size:12px;margin:7px 0}#status{min-height:20px;font-size:12px;color:var(--green);margin-top:12px}label{display:flex;align-items:center;gap:6px;cursor:pointer}input{accent-color:var(--green)}footer{margin-top:22px;color:var(--muted);font-size:10px;letter-spacing:.8px;text-transform:uppercase;padding-bottom:15px}@media(max-width:900px){.intro{display:block}.intro p{margin-top:18px}.workspace{grid-template-columns:1fr}.panel{display:grid;grid-template-columns:1fr 1fr;gap:0 25px}.panel .eyebrow,.panel .big,.panel>p{grid-column:1}.metrics{grid-column:2;grid-row:1/4}.big{margin-top:5px}.badge{margin-top:0}.bottom{gap:16px}}@media(max-width:540px){main{padding-top:28px}.tag{display:none}.map-head{align-items:start;flex-direction:column}.map-footer{align-items:start;flex-direction:column}.bottom{grid-template-columns:1fr;gap:5px}.big{font-size:48px}.panel{padding:20px;gap:0 15px}.legend{gap:12px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><span>↗</span>route lab</div><div class="tag">Operations research / Interactive study 001</div></header>
+<main>
+<div class="intro"><div><div class="eyebrow">Small routes. Real optimization.</div><h1>A shorter way around.</h1></div><p>Same deliveries. Less distance. Move the stops and watch an exact algorithm find the shortest round trip.</p></div>
+<div class="workspace">
+<section class="map-card" aria-label="Interactive delivery map">
+<div class="map-head"><div><span class="map-title">The delivery sandbox</span> <span style="color:var(--muted);font-size:11px" id="stop-count"></span></div><span class="live" id="live">Exact solver</span></div>
+<div class="map-wrap"><svg id="map" viewBox="0 0 800 500" role="img" aria-labelledby="map-title map-desc"><title id="map-title">Delivery route map</title><desc id="map-desc">Click empty space to add a stop. Drag a marker to move it. D marks the depot. Use the buttons below for keyboard-accessible map changes.</desc><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#dce2d6" stroke-width="1"/></pattern><filter id="shadow" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity=".12"/></filter></defs><rect width="800" height="500" fill="url(#grid)"/><path d="M-30 410 C160 290 150 470 370 360 S580 190 840 245" fill="none" stroke="#dfe7d4" stroke-width="60"/><text x="26" y="474" font-size="10" fill="#7e8d7c" letter-spacing="2">SYNTHETIC DISTANCE MAP · NOT REAL ROADS</text><path id="baseline" fill="none" stroke="#8d9792" stroke-width="2" stroke-dasharray="6 7" opacity=".6"/><path id="optimal" fill="none" stroke="#087f62" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><g id="markers"></g></svg></div>
+<div class="map-footer"><div class="legend"><span>Optimal</span><span class="baseline">Input order</span></div><label><input type="checkbox" id="show-baseline" checked> Show comparison</label></div>
+<div class="map-footer" style="border-top:1px solid var(--line)"><span>Click to add · Drag to move · Up to 11 stops</span><div class="controls"><button id="add">Add stop</button><button id="undo">Remove last</button><button id="reset">Reset</button></div></div>
+</section>
+<aside class="panel" aria-label="Route results" aria-live="polite"><div class="eyebrow">Distance saved</div><div class="big" id="saving">—<span>%</span></div><p>versus visiting stops in input order</p><div class="metrics"><div class="metric">Input order<strong id="before">—</strong></div><div class="metric">Optimal route<strong id="after">—</strong></div><div class="metric">Solve time<strong id="time">—</strong></div><div class="metric">DP states<strong id="states">—</strong></div></div><div><div class="route-title">The best round trip</div><div id="itinerary"></div></div><div class="badge" id="optimality" style="visibility:hidden">✓ Globally optimal for this model</div></aside>
+</div>
+<div id="status" role="status">Calculating the first route…</div>
+<div class="bottom"><div class="note"><b>01 / Exact, not approximate</b><p>Held–Karp dynamic programming reuses optimal subroutes instead of enumerating every tour. Time: O(n² × 2ⁿ).</p></div><div class="note"><b>02 / A fair comparison</b><p>Both routes start and finish at depot D and visit every stop once. The dashed route follows the numbered input order.</p></div><div class="note"><b>03 / Deliberately simplified</b><p>Straight-line distance in abstract units. No traffic, road network, vehicle limits, or delivery windows. This is a model, not a navigation tool.</p></div></div>
+<footer>Built with Python + SVG + a little mathematics. No packages. No external services.</footer>
+</main>
+<script>
+'use strict';
+const initial = [[100,250],[670,100],[220,380],[490,170],[180,95],[690,360],[360,290],[450,430],[340,70]];
+let points = initial.map(p=>p.slice()), result = null, version = 0, drag = null;
+const $ = id => document.getElementById(id), svg = $('map'), ns = 'http://www.w3.org/2000/svg';
+function routePath(route) { return route.map((i,j)=>(j?'L':'M')+points[i].join(',')).join(' '); }
+function draw() {
+  $('stop-count').textContent = ` / ${points.length-1} stops`;
+  $('undo').disabled=points.length===1; $('add').disabled=points.length===12;
+  $('markers').replaceChildren();
+  points.forEach(([x,y],i)=>{
+    const g=document.createElementNS(ns,'g'); g.setAttribute('transform',`translate(${x},${y})`);g.setAttribute('class','point');g.dataset.index=i;
+    const shape=document.createElementNS(ns,i?'circle':'rect');
+    if(i)shape.setAttribute('r','14'); else {shape.setAttribute('x','-16');shape.setAttribute('y','-16');shape.setAttribute('width','32');shape.setAttribute('height','32');shape.setAttribute('rx','9');}
+    shape.setAttribute('fill',i?'#fff':'#192d2a');shape.setAttribute('stroke',i?'#087f62':'#dcf994');shape.setAttribute('stroke-width','2');shape.setAttribute('filter','url(#shadow)');
+    const text=document.createElementNS(ns,'text');text.textContent=i||'D';text.setAttribute('text-anchor','middle');text.setAttribute('dy','.35em');text.setAttribute('fill',i?'#192d2a':'#dcf994');text.setAttribute('font-size','11');text.setAttribute('font-weight','700');
+    g.append(shape,text);$('markers').append(g);
+  });
+  if(result){$('optimal').setAttribute('d',routePath(result.route));$('baseline').setAttribute('d',routePath(result.baseline));}
+}
+function invalidate() {
+  ++version; result=null; $('optimality').style.visibility='hidden'; $('optimal').setAttribute('d','');$('baseline').setAttribute('d','');
+  $('saving').innerHTML='—<span>%</span>';
+  for(const id of ['before','after','time','states'])$(id).textContent='—';
+  $('itinerary').replaceChildren();$('live').textContent='Updating';
+}
+async function optimize() {
+  const ticket=++version; $('live').textContent='Solving';
+  try {
+    const response=await fetch('/solve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({points})});
+    const data=await response.json();if(ticket!==version)return;
+    if(!response.ok)throw new Error(data.error||'Calculation failed');
+    result=data;$('optimality').style.visibility='visible';draw();$('saving').innerHTML=`${Math.max(0,data.saved_percent).toFixed(1)}<span>%</span>`;
+    $('before').textContent=data.baseline_distance.toFixed(1)+' u';$('after').textContent=data.distance.toFixed(1)+' u';
+    $('time').textContent=data.elapsed_ms.toFixed(1)+' ms';$('states').textContent=data.states.toLocaleString();
+    $('itinerary').replaceChildren(...data.route.map(i=>{const el=document.createElement('span');el.className='pill'+(i===0?' depot':'');el.textContent=i||'D';return el;}));
+    $('live').textContent='Exact solution';$('status').textContent='Optimal round trip found. Try moving a stop or adding a new one.';
+  } catch(error) {if(ticket!==version)return;$('live').textContent='Unavailable';$('status').textContent='Could not solve: '+error.message+'. Check that the Python server is running.';}
+}
+function changed(){invalidate();draw();optimize();}
+function position(event){const p=new DOMPoint(event.clientX,event.clientY).matrixTransform(svg.getScreenCTM().inverse());return [Math.max(20,Math.min(780,p.x)),Math.max(20,Math.min(460,p.y))];}
+svg.addEventListener('pointerdown',event=>{
+  if(event.button!==0||drag)return;
+  const marker=event.target.closest('[data-index]');
+  if(marker){drag={index:Number(marker.dataset.index),id:event.pointerId};svg.setPointerCapture(event.pointerId);invalidate();}
+  else if(points.length<12){points.push(position(event));changed();}
+  else $('status').textContent='Maximum of 11 stops reached. Move a stop or remove the last one.';
+});
+svg.addEventListener('pointermove',event=>{if(drag&&event.pointerId===drag.id){points[drag.index]=position(event);draw();}});
+function endDrag(event){if(!drag||event.pointerId!==drag.id)return;drag=null;optimize();}
+svg.addEventListener('pointerup',endDrag);svg.addEventListener('pointercancel',endDrag);
+$('reset').onclick=()=>{points=initial.map(p=>p.slice());changed();};
+$('undo').onclick=()=>{if(points.length>1){points.pop();changed();}};
+$('add').onclick=()=>{if(points.length<12){points.push([100+Math.random()*600,60+Math.random()*360]);changed();}};
+$('show-baseline').onchange=event=>{$('baseline').style.display=event.target.checked?'':'none';};
+draw();optimize();
+</script>
+</body>
+</html>

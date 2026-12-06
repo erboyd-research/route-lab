@@ -83,7 +83,8 @@ class HTTPTests(unittest.TestCase):
     def test_page(self):
         status, body = self.request('GET', '/')
         self.assertEqual(status, 200)
-        self.assertIn(b'A shorter way around.', body)
+        self.assertIn(b'Your stops. A better order.', body)
+        self.assertIn(b'A shorter way around.', self.request('GET', '/sandbox.html')[1])
 
     def test_solve(self):
         status, body = self.request('POST', '/solve', json.dumps({'points': DEFAULT_POINTS}))
