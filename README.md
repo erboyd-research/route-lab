@@ -1,5 +1,7 @@
 # Route Lab
 
+Built with [Freehand](https://github.com/microsoft/FreeHand), an AI coding agent, as a demonstration of what it can produce.
+
 A small interactive demonstration of operations research, full-stack development,
 and algorithm verification. Python standard library only; no packages or external
 services are needed to run it.
